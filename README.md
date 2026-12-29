@@ -116,3 +116,34 @@ python3 check_grokvideo_endpoints.py --json
 ## License
 
 MIT License — see [LICENSE](LICENSE).
+
+## Go Package (`promptspec`)
+
+Zero-dependency Go library for validating, formatting, and serializing short-form AI image-to-video and text-to-video prompt specs for [Grok Video Generator](https://grokvideo.app/).
+
+```bash
+go get github.com/tengbot/grokvideo-browser-workflow-guide@v0.1.0
+```
+
+```go
+package main
+
+import (
+	"fmt"
+	promptspec "github.com/tengbot/grokvideo-browser-workflow-guide"
+)
+
+func main() {
+	req := promptspec.PromptRequest{
+		Mode:        "image-to-video",
+		Subject:     "minimalist espresso cup on dark oak table",
+		Motion:      "rising steam with slow dolly-in camera",
+		Style:       "soft morning light, crisp depth of field",
+		AspectRatio: "16:9",
+		Resolution:  "720p",
+		DurationSec: 12,
+	}
+	prompt, _ := req.RenderPrompt()
+	fmt.Println(prompt)
+}
+```
